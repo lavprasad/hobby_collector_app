@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dark theme (default) */
+  --color-vault-bg: #0f0a1a;
+  --color-vault-card: #1a1025;
+  --color-vault-surface: #231533;
+  --color-vault-border: #2d1b69;
+  --color-vault-primary: #8b5cf6;
+  --color-vault-primary-hover: #7c3aed;
+  --color-vault-accent: #c084fc;
+  --color-vault-gold: #f59e0b;
+  --color-vault-text: #f3f0ff;
+  --color-vault-muted: #9ca3af;
+  --color-vault-danger: #ef4444;
+  --color-vault-success: #22c55e;
+}
+
+/* Light theme */
+.theme-light {
+  --color-vault-bg: #f8f7fc;
+  --color-vault-card: #ffffff;
+  --color-vault-surface: #f0eef5;
+  --color-vault-border: #e0dce8;
+  --color-vault-primary: #7c3aed;
+  --color-vault-primary-hover: #6d28d9;
+  --color-vault-accent: #8b5cf6;
+  --color-vault-gold: #d97706;
+  --color-vault-text: #1f1635;
+  --color-vault-muted: #6b7280;
+  --color-vault-danger: #dc2626;
+  --color-vault-success: #16a34a;
+}
+
+@utility line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+@utility line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@utility line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-vault-border) transparent;
+}
+
+body {
+  background-color: var(--color-vault-bg);
+  color: var(--color-vault-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  min-height: 100dvh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+:root {
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* Sticky screen headers — clear of status bar / notch */
+.app-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: calc(var(--safe-area-top) + 0.75rem);
+  background: color-mix(in srgb, var(--color-vault-bg) 95%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-vault-border) 50%, transparent);
+}
+
+.app-sticky-header--primary {
+  background: var(--color-vault-primary);
+  border-bottom: none;
+}
+
+/* Floating controls over hero images */
+.app-overlay-top {
+  padding-top: calc(var(--safe-area-top) + 1rem);
+}
+
+input, textarea {
+  font-size: 16px !important; /* prevent iOS zoom */
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-vault-border);
+  border-radius: 4px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s infinite;
+}
+
+/* Swipe action styling */
+.swipe-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.swipe-actions {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.swipe-actions-left {
+  left: 0;
+  padding-left: 1rem;
+}
+
+.swipe-actions-right {
+  right: 0;
+  padding-right: 1rem;
+}
+
+/* Pull to refresh */
+.pull-indicator {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: top 0.2s;
+}
+
+.pull-indicator.active {
+  top: 10px;
+}
